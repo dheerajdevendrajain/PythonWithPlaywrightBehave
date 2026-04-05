@@ -1,0 +1,261 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║         AUTOMATION EXERCISE - QUICK EXECUTION GUIDE                          ║
+║         Python + Playwright + Behave + Allure                                ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ ⚡ FASTEST START (Copy & Paste)                                            │
+└────────────────────────────────────────────────────────────────────────────┘
+
+1. SETUP (First time only):
+   pip install -r requirements.txt
+   playwright install chromium
+   npm install -g allure-commandline
+
+2. RUN TESTS:
+   python run_tests.py --allure
+
+3. VIEW REPORT:
+   allure open reports/allure-report
+
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 📋 COMMON COMMANDS                                                         │
+└────────────────────────────────────────────────────────────────────────────┘
+
+╔═ RUN ALL TESTS ═════════════════════════════════════════════════════════╗
+║ python run_tests.py                                                    ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+╔═ RUN WITH ALLURE REPORT ════════════════════════════════════════════════╗
+║ python run_tests.py --allure                                           ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+╔═ RUN SPECIFIC TEST SUITE ═══════════════════════════════════════════════╗
+║ python run_tests.py --tags @RegisterUser                               ║
+║ python run_tests.py --tags @LoginUser                                  ║
+║ python run_tests.py --tags @LogoutUser                                 ║
+║ python run_tests.py --tags @smokeTest                                  ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+╔═ RUN IN HEADLESS MODE (CI/CD) ══════════════════════════════════════════╗
+║ python run_tests.py --headless --allure                                ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+╔═ DRY RUN (VALIDATE ONLY) ═══════════════════════════════════════════════╗
+║ python run_tests.py --dry-run                                          ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+╔═ CLEAN & RUN FRESH ═════════════════════════════════════════════════════╗
+║ python run_tests.py --clean --allure                                   ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+╔═ RUN SPECIFIC FEATURE FILE ═════════════════════════════════════════════╗
+║ python run_tests.py --feature RegisterUser.feature                     ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+╔═ INTERACTIVE WINDOWS MENU ══════════════════════════════════════════════╗
+║ run_tests.bat                                                          ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 🎯 ALLURE REPORTING                                                        │
+└────────────────────────────────────────────────────────────────────────────┘
+
+╔═ GENERATE REPORT ═══════════════════════════════════════════════════════╗
+║ allure generate reports/allure-results -o reports/allure-report --clean║
+╚════════════════════════════════════════════════════════════════════════╝
+
+╔═ VIEW REPORT ═══════════════════════════════════════════════════════════╗
+║ allure open reports/allure-report                                      ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+╔═ SERVE REPORT ══════════════════════════════════════════════════════════╗
+║ allure serve reports/allure-results                                    ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 🔧 SETUP & VERIFICATION                                                    │
+└────────────────────────────────────────────────────────────────────────────┘
+
+╔═ VERIFY SETUP ══════════════════════════════════════════════════════════╗
+║ python setup_project.py                                                ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+╔═ AUTO-INSTALL DEPENDENCIES ═════════════════════════════════════════════╗
+║ python setup_project.py --auto-install                                 ║
+╚════════════════════════════════════════════════════════════════════════╝
+
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 🎯 PYTHON RUNNER OPTIONS                                                   │
+└────────────────────────────────────────────────────────────────────────────┘
+
+usage: python run_tests.py [OPTIONS]
+
+Options:
+  --tags TAG, -t TAG              Run tests with specific tag
+                                 Example: @RegisterUser, @smokeTest
+
+  --feature FEATURE, -f FEATURE   Run specific feature file
+                                 Example: RegisterUser.feature
+
+  --dry-run                       Run in dry mode (no execution)
+
+  --headless                      Run browser in headless mode
+
+  --allure                        Generate Allure report after tests
+
+  --clean                         Clean previous reports before running
+
+Examples:
+  python run_tests.py --tags @RegisterUser --allure
+  python run_tests.py --headless --clean --allure
+  python run_tests.py --feature RegisterUser.feature --allure
+
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 🧪 TEST SCENARIOS                                                          │
+└────────────────────────────────────────────────────────────────────────────┘
+
+SCENARIO 1: Register User (@RegisterUser)
+  • Complete user registration workflow
+  • Data: Mr/Mrs, Name, Email, Password, DOB, Address details
+  • Verifies account creation and deletion
+
+SCENARIO 2: Login User (@LoginUser)
+  • User login functionality
+  • Data: Email, Password, Username
+  • Verifies logged-in user and deletion
+
+SCENARIO 3: Logout User (@LogoutUser)
+  • User logout functionality
+  • Data: Email, Password
+  • Verifies redirect to login page
+
+All scenarios tagged with: @smokeTest
+
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 📊 REPORTS LOCATION                                                        │
+└────────────────────────────────────────────────────────────────────────────┘
+
+Screenshots on Failure:
+  reports/screenshots/
+
+Allure Raw Results:
+  reports/allure-results/
+
+Allure HTML Report:
+  reports/allure-report/index.html
+
+JUnit XML Report:
+  reports/behave-report.xml
+
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 💡 RECOMMENDED WORKFLOW                                                    │
+└────────────────────────────────────────────────────────────────────────────┘
+
+Step 1 - First Time Setup:
+  python setup_project.py --auto-install
+
+Step 2 - Run Tests:
+  python run_tests.py --tags @RegisterUser --allure
+
+Step 3 - View Results:
+  allure open reports/allure-report
+
+Step 4 - For CI/CD:
+  python run_tests.py --headless --clean --allure
+
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 🔍 TROUBLESHOOTING                                                         │
+└────────────────────────────────────────────────────────────────────────────┘
+
+Problem: ModuleNotFoundError: No module named 'playwright'
+Fix: pip install playwright && playwright install chromium
+
+Problem: 'allure' is not recognized
+Fix: npm install -g allure-commandline
+
+Problem: Browser timeout/crash
+Fix: Check internet connection or run with --headless flag
+
+Problem: Tests pass but no Allure report
+Fix: Ensure allure-behave is installed
+     pip install allure-behave
+
+Problem: Feature files not found
+Fix: Make sure you're in project root directory:
+     cd D:\workspace\PythonProject
+
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ 📚 DOCUMENTATION FILES                                                     │
+└────────────────────────────────────────────────────────────────────────────┘
+
+README.md
+  Quick start guide and overview
+
+TEST_EXECUTION_GUIDE.md
+  Complete 500+ line execution guide with detailed examples
+
+SETUP_SUMMARY.txt
+  Summary of all changes made to the project
+
+COMMANDS_REFERENCE.py
+  Run: python COMMANDS_REFERENCE.py
+  Shows all available commands organized by category
+
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ ⚙️  ENVIRONMENT SETUP                                                      │
+└────────────────────────────────────────────────────────────────────────────┘
+
+behave.ini
+  - Format: pretty
+  - JUnit output: reports/behave-report.xml
+  - Default tags: ~@TestFeature
+
+environment.py
+  - Browser: Chromium
+  - Headless: False (change in code if needed)
+  - Base URL: https://www.automationexercise.com/
+  - Auto-screenshots on failure
+
+requirements.txt
+  - playwright >=1.40.0
+  - behave >=1.2.6
+  - allure-behave >=2.13.2
+  - pytest >=7.0.0
+
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ ✅ QUICK CHECKLIST BEFORE RUNNING                                          │
+└────────────────────────────────────────────────────────────────────────────┘
+
+ □ Python 3.8+ installed
+ □ pip available
+ □ Project root: D:\workspace\PythonProject
+ □ Features directory exists
+ □ Pages directory exists
+ □ environment.py present
+ □ behave.ini configured
+ □ Internet connection (for test website)
+ □ Dependencies installed: pip install -r requirements.txt
+ □ Playwright installed: playwright install chromium
+ □ Allure CLI installed (optional): npm install -g allure-commandline
+
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║  Ready to Run! Use: python run_tests.py --allure                          ║
+║                                                                            ║
+║  For more help, see: TEST_EXECUTION_GUIDE.md                              ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+

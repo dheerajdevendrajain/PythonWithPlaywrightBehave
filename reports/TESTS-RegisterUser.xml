@@ -1,0 +1,77 @@
+<testsuite name="RegisterUser.Register user on automation exercise" tests="1" errors="1" failures="0" skipped="0" time="4.625502" timestamp="2026-04-05T21:51:30.802892" hostname="DESKTOP-I4O086C"><testcase classname="RegisterUser.Register user on automation exercise" name="Login user positive scenario -- @1.1 " status="error" time="4.625502"><error type="Error" message="Locator.fill: Error: strict mode violation: locator(&quot;input[name='email']&quot;) resolved to 2 elements:&#10;    1) &lt;input value=&quot;&quot; required=&quot;&quot; type=&quot;email&quot; name=&quot;email&quot; data-qa=&quot;login-email&quot; placeholder=&quot;Email Address&quot;/&gt; aka locator(&quot;form&quot;).filter(has_text=&quot;Login&quot;).get_by_placeholder(&quot;Email Address&quot;)&#10;    2) &lt;input value=&quot;&quot; required=&quot;&quot; type=&quot;email&quot; name=&quot;email&quot; data-qa=&quot;signup-email&quot; placeholder=&quot;Email Address&quot;/&gt; aka locator(&quot;form&quot;).filter(has_text=&quot;Signup&quot;).get_by_placeholder(&quot;Email Address&quot;)&#10;&#10;Call log:&#10;  - waiting for locator(&quot;input[name='email']&quot;)">
+<![CDATA[
+Failing step: Then Enter email address 'abc@ghj.mm' and password 'Test@1234' on login page ... error in 0.035s
+Location: features/RegisterUser.feature:37
+Traceback (most recent call last):
+  File "D:\workspace\PythonProject\.venv\Lib\site-packages\behave\model.py", line 1991, in run
+    match.run(runner.context)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "D:\workspace\PythonProject\.venv\Lib\site-packages\behave\matchers.py", line 105, in run
+    self.func(context, *args, **kwargs)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "features\steps\login_page_steps.py", line 62, in enter_hardcoded_email_and_password_on_login_page
+    login_page.enter_email("abc@ghj.mm")
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "D:\workspace\PythonProject\pages\login_page.py", line 16, in enter_email
+    self.email_field.fill(email)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "D:\workspace\PythonProject\.venv\Lib\site-packages\playwright\sync_api\_generated.py", line 15983, in fill
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.fill(
+        ^^^^^^^^^^^^^^^^^^^^
+            value=value, timeout=timeout, noWaitAfter=no_wait_after, force=force
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "D:\workspace\PythonProject\.venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "D:\workspace\PythonProject\.venv\Lib\site-packages\playwright\_impl\_locator.py", line 215, in fill
+    return await self._frame.fill(self._selector, strict=True, **params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\workspace\PythonProject\.venv\Lib\site-packages\playwright\_impl\_frame.py", line 607, in fill
+    await self._fill(**locals_to_params(locals()))
+  File "D:\workspace\PythonProject\.venv\Lib\site-packages\playwright\_impl\_frame.py", line 619, in _fill
+    await self._channel.send("fill", self._timeout, locals_to_params(locals()))
+  File "D:\workspace\PythonProject\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "D:\workspace\PythonProject\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Locator.fill: Error: strict mode violation: locator("input[name='email']") resolved to 2 elements:
+    1) <input value="" required="" type="email" name="email" data-qa="login-email" placeholder="Email Address"/> aka locator("form").filter(has_text="Login").get_by_placeholder("Email Address")
+    2) <input value="" required="" type="email" name="email" data-qa="signup-email" placeholder="Email Address"/> aka locator("form").filter(has_text="Signup").get_by_placeholder("Email Address")
+
+Call log:
+  - waiting for locator("input[name='email']")
+
+]]>
+</error><system-out>
+<![CDATA[
+@scenario.begin
+
+  @LoginUser @smokeTest
+  Scenario Outline: Login user positive scenario -- @1.1 
+    Then Verify that home page is visible successfully ... passed in 3.927s
+    And Click on 'Signup / Login' button ... passed in 0.604s
+    Then Verify 'Login to your account' is visible on login page ... passed in 0.060s
+    Then Enter email address 'abc@ghj.mm' and password 'Test@1234' on login page ... error in 0.035s
+    Then Click 'login' button on login button ... skipped in 0.000s
+    And Verify that 'Logged in as Dheeraj' is visible on account page ... skipped in 0.000s
+    And Click 'Delete Account' button account page ... skipped in 0.000s
+    Then Verify that 'ACCOUNT DELETED!' is visible after login ... skipped in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+
+Captured stdout:
+[INFO] Page created for scenario: Login user positive scenario -- @1.1 
+
+]]>
+</system-out></testcase></testsuite>
